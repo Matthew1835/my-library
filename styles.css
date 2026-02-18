@@ -1,63 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --bg: #0f0e0c;
+    --surface: #1a1814;
+    --surface-2: #222019;
+    --border: #2e2b26;
+    --accent: #e8a948;
+    --accent-dim: rgba(232, 169, 72, 0.12);
+    --accent-2: #c96a3f;
+    --text-primary: #f0ead8;
+    --text-secondary: #8a8070;
+    --read-color: #5a9e7a;
+    --unread-color: #c96a3f;
+    --card-hover: #201e1b;
+}
+
 * {
     box-sizing: border-box;
-}
-body {
-    font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    /* background-color: #f4f4f4; */
-    position: relative;
-    background-color: bisque;
-    height: 100vh;
 }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(232, 169, 72, 0.07), transparent);
+}
+
 main {
-    background-color: red;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 24px 120px;
 }
-h1 {
+
+/* Header */
+.header {
     text-align: center;
-    margin: 0;
+    margin-bottom: 56px;
 }
+
+.header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.header-sub {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+/* Book count bar */
+.library-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 28px;
+    background: var(--surface);
+}
+
+.library-meta span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.library-meta strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Cards */
 .cards-container {
-    background-color: rgb(37, 82, 110);
-    padding: 10px;
-    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: start;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    animation: cardIn 0.35s ease both;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+    background: var(--card-hover);
+    border-color: #3a3730;
+    transform: translateY(-1px);
+}
+
+.card-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.card-meta {
     display: flex;
     flex-direction: column;
     gap: 10px;
-}
-.card {
-    background-color: rgb(48, 177, 147);
-    padding: 10px;
-}
-h2 {
-    margin: 0;
-}
-.addBookBtn {
-    position: fixed;
-    right: 10px;
-    bottom: 10px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 50%;
-    font-size: 1.3rem;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    justify-content: flex-start;
 }
 
-.bookDialog {
-    /* display: block; */
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -30%);
-    width: 90%;
-    height: 90%;
-    /* display: flex;
-    align-items: center; */
-    padding: 20px;
-    border: none;
-    z-index: 1000;
-    background-color: bisque;
+.card-meta span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 400;
 }
+
+.card-meta .author { color: var(--text-secondary); }
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.status-badge.read {
+    background: rgba(90, 158, 122, 0.12);
+    color: var(--read-color);
+}
+
+.status-badge.unread {
+    background: rgba(201, 106, 63, 0.12);
+    color: var(--unread-color);
+}
+
+.status-badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Card actions */
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.btn-icon {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+    font-size: 0.85rem;
+}
+
+.btn-icon:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+}
+
+.btn-icon.delete:hover {
+    border-color: #c0392b;
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+/* Floating Add Button */
+.addBookBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #0f0e0c;
+    font-size: 1.5rem;
+    font-weight: 300;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(232, 169, 72, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    z-index: 100;
+    line-height: 1;
+}
+
+.addBookBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 30px rgba(232, 169, 72, 0.5);
+    background: #f0b84e;
+}
+
+/* Dialog */
+.bookDialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(480px, 90vw);
+    height: fit-content;
+    max-height: 90vh;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0;
+    /* overflow: hidden; */
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+
+.bookDialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
 .addBookForm {
-    background-color: red;
-    height: 100%;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-header {
+    margin-bottom: 10px;
+}
+
+.form-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* Radio read status */
+.read-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.read-option {
+    position: relative;
+}
+
+.read-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.read-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+}
+
+.read-option input:checked + label {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+}
+
+.fieldset-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 3px;
+}
+
+/* Form buttons */
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.submitBtn {
+    flex: 1;
+    padding: 12px;
+    background: var(--accent);
+    color: #0f0e0c;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.submitBtn:hover {
+    background: #f0b84e;
+    transform: translateY(-1px);
+}
+
+.closeBtn {
+    padding: 12px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.closeBtn:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    color: var(--text-secondary);
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: 0.95rem;
+}
+
+@media only screen and (min-width:768px) {
+    .card-meta {
+        flex-direction: row;
+    }
+    .card-actions {
+        flex-direction: row;
+        align-self: auto;
+    }
+    .addBookBtn {
+        right: 28px;
+        bottom: 28px;
+        width: 56px;
+        height: 56px;
+    }
+    .form-header {
+        margin-bottom: 5px;
+    }
+    .form-buttons {
+        margin-top: 5px;
+    }
 }
