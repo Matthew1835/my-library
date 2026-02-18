@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <main>
+        <h1>My Library</h1>
+
+        <div class="cards-container" id="cards-container"></div>
+
+        <dialog class="bookDialog" id="bookDialog">
+            <form method="dialog" class="addBookForm">
+                <h2>Add a new book</h2>
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="author">Author:</label>
+                <input type="text" id="author" name="author" required>
+
+                <label for="pages">Pages:</label>
+                <input type="number" id="pages" name="pages" required>
+
+                <fieldset>
+                    <legend>Have you read this book?</legend>
+                    <input type="radio" id="yesRead" name="hasRead" value="yes">
+                    <label for="yesRead">Yes</label><br>
+                    <input type="radio" id="noRead" name="hasRead" value="no">
+                    <label for="noRead">No</label>
+                </fieldset>
+
+                <button type="submit" class="submitBtn" id="submitBtn">Add Book</button>
+                <button type="button" class="closeBtn" id="closeBtn">Close</button>
+            </form>
+        </dialog>
+
+        <button class="addBookBtn" id="addBookBtn">+</button>
+    </main>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
